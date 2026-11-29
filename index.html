@@ -287,7 +287,7 @@ nav .btn { margin-inline-start: 4px; }
 #demos { overflow-x: clip; }
 .carousel { --aw: min(780px, 66vw); position: relative; height: calc(var(--aw) * .65); }
 .slide { position: absolute; top: 0; left: 50%; width: var(--aw); z-index: 2;
-  transform: translateX(-50%) translateX(calc(var(--o, 0) * -82%)) scale(var(--sc, 1)); transform-origin: 50% 50%;
+  transform: translateX(-50%) translateX(calc(var(--o, 0) * var(--spread, -82%))) scale(var(--sc, 1)); transform-origin: 50% 50%;
   transition: transform .65s cubic-bezier(.3, .9, .3, 1), opacity .5s, filter .5s; }
 .slide .stage { display: block; }
 .slide.side { --sc: .7; opacity: .45; filter: saturate(.6) brightness(.8); cursor: pointer; z-index: 1; }
@@ -403,7 +403,7 @@ nav .btn { margin-inline-start: 4px; }
   border-radius: 6px 22px 22px 22px; padding: 22px 26px; }
 .install h3 { margin: 0 0 12px; font: 600 20px/1.2 "Fredoka", "IBM Plex Sans Hebrew", sans-serif; }
 .install ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
-.install li { counter-increment: s; position: relative; padding-inline-start: 38px; color: var(--mist-2); line-height: 1.55; }
+.install li { counter-increment: s; position: relative; min-width: 0; padding-inline-start: 38px; color: var(--mist-2); line-height: 1.55; }
 .install li b { color: var(--mist); }
 .install li::before { content: counter(s); position: absolute; inset-inline-start: 0; top: 0; width: 26px; height: 26px; border-radius: 50%;
   display: grid; place-items: center; font-weight: 700; font-size: 13px; background: rgba(255, 122, 43, .16); color: #FFB45C; }
@@ -411,7 +411,7 @@ nav .btn { margin-inline-start: 4px; }
 .install p.lead { margin: 0 0 14px; color: var(--mist-2); font-size: 15px; }
 .install .cmd { display: flex; align-items: center; gap: 8px; margin-top: 8px; background: #0F0B16; border: 1px solid var(--line);
   border-radius: 10px; padding: 8px 8px 8px 12px; direction: ltr; }
-.install .cmd code { flex: 1; font: 500 13px/1.5 "IBM Plex Mono", ui-monospace, monospace; color: #FFB45C; overflow-x: auto; white-space: nowrap; user-select: all; }
+.install .cmd code { flex: 1; min-width: 0; font: 500 13px/1.5 "IBM Plex Mono", ui-monospace, monospace; color: #FFB45C; overflow-x: auto; white-space: nowrap; user-select: all; }
 .install .cmd button { flex: none; font: 600 13px/1 inherit; height: 30px; padding: 0 12px; border-radius: 8px; border: 0; cursor: pointer;
   background: rgba(255, 122, 43, .18); color: #FFB45C; }
 .install .cmd button:hover { background: rgba(255, 122, 43, .28); }
@@ -459,6 +459,62 @@ footer .ver { width: 100%; }
   html { scroll-behavior: auto; }
   .dl .big, #buddy .zz { animation: none; }
   .cl, .arrow, .ring { transition: none; }
+}
+/* Wide screens: the whole section is one screen. The title on top; under it, from the start side: what he was asked,
+   the steps he takes (ticking off as the clip plays), and the clip itself with its neighbours peeking behind it. */
+@media (min-width: 1100px) and (min-height: 600px) {
+  #demos.wrap { max-width: min(1500px, 96vw); min-height: 100svh; box-sizing: border-box; padding-block: 76px 30px;
+    display: grid; grid-template-columns: minmax(210px, .78fr) minmax(250px, .95fr) minmax(0, 2.15fr); grid-template-rows: auto auto;
+    grid-template-areas: "head head head" "ehead beats stage"; column-gap: 40px; align-items: center; align-content: center; }
+  #demos .section-head { grid-area: head; padding-block: 0 34px; max-width: 900px; gap: 8px; }
+  #demos .section-head h2 { font-size: clamp(34px, 3.4vw, 50px); }
+  #demos .section-head p { font-size: 16px; }
+  #demos .explain { display: contents; }
+  #demos .ehead { grid-area: ehead; }
+  #demos .beats { grid-area: beats; }
+  #demos .stagecol { grid-area: stage; min-width: 0; container-type: inline-size; }
+  #demos .carousel, #demos .pbar { --aw: min(90cqw, calc((100svh - 330px) / .65)); }
+  #demos .carousel { --spread: -11%; }
+  #demos .slide.side { --sc: .88; }
+  #demos .pbar { width: var(--aw); margin-top: 12px; }
+  #demos .dots { margin-top: 14px; }
+
+  /* the other sections: one screen each too */
+  #can.wrap, #talk.wrap, .dl { min-height: 100svh; box-sizing: border-box; display: grid; align-content: center; padding-block: 76px 30px; }
+  #can .section-head { padding-block: 0 24px; gap: 8px; }
+  #can .section-head h2, #talk .section-head h2 { font-size: clamp(34px, 3.4vw, 50px); }
+  .caps { gap: 12px; }
+  .cap { padding: 16px 20px; gap: 6px; }
+  .cap .ic { width: 34px; height: 34px; border-radius: 3px 11px 11px 11px; }
+  .cap .ic svg { width: 18px; height: 18px; }
+  .cap h3 { font-size: 18px; }
+  .cap p { font-size: 14px; line-height: 1.45; }
+  .cap q { font-size: 13px; }
+  #talk.wrap { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+  #talk .section-head { padding-block: 0 24px; }
+  #talk .ways.two { grid-template-columns: 1fr; max-width: none; }
+  #talk .privacy { margin: 0; padding: 36px 40px; border: 0; border-radius: 6px 26px 26px 26px; background: rgba(255, 255, 255, .03);
+    box-shadow: inset 0 0 0 1px var(--line); grid-template-columns: 1fr; gap: 22px; }
+  #talk .privacy .plink { grid-column: 1; }
+  .dl { justify-items: center; gap: 14px; }
+  .dl .big { width: 92px; height: 92px; }
+  .dl h2 { font-size: clamp(38px, 4.2vw, 60px); }
+  .dlrow { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 620px); gap: 28px; align-items: start; justify-content: center; width: 100%; margin-top: 8px; }
+  .dlrow .platforms { grid-template-columns: 1fr; margin-top: 0; }
+  .dlrow .install { margin: 0; }
+}
+/* short laptop screens: a little tighter so each section still fits */
+@media (min-width: 1100px) and (min-height: 600px) and (max-height: 820px) {
+  #can.wrap, #talk.wrap, .dl { padding-block: 70px 18px; }
+  #can .section-head { padding-bottom: 16px; }
+  .cap { padding: 12px 18px; }
+  .cap q { display: none; }
+  .dl { gap: 10px; }
+  .dl .big { width: 60px; height: 60px; }
+  .dl > p { font-size: 16px; }
+  .install { padding: 16px 22px; }
+  .install ol { gap: 6px; }
+  .install p.lead { margin-bottom: 10px; font-size: 14px; }
 }
 </style>
 </head>
@@ -558,6 +614,7 @@ footer .ver { width: 100%; }
     <h2>איך תשתמשו בו ביום-יום?</h2>
     <p>כמה דוגמאות קטנות, וזו רק ההתחלה. כל מה ש-Claude יודע לעשות, Claudy עושה על המסך שלכם, ויש בזה הרבה יותר ממה שנכנס לעמוד אחד.</p>
   </div>
+  <div class="stagecol">
   <div class="carousel" id="car" aria-roledescription="קרוסלה">
     <div class="slide" data-i="0">
       <div class="screen stage" aria-hidden="true" data-scene="desk" data-say="תראו כמה בלגן">
@@ -665,6 +722,7 @@ footer .ver { width: 100%; }
   </div>
   <div class="pbar"><button id="pp" aria-label="השהיה"><svg viewBox="0 0 24 24" width="16" height="16"><path id="ppIcon" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button><div class="scrub"><i id="scrubFill"></i></div><span id="ptime" aria-hidden="true">0:00</span></div>
   <div class="dots" id="dots" role="group" aria-label="בחירת דוגמה"></div>
+  </div>
   <div class="explain" aria-live="polite">
     <div class="ehead">
       <span class="kicker" id="exKick"></span>
@@ -683,7 +741,8 @@ footer .ver { width: 100%; }
   <div class="caps" id="caps"></div>
 </section>
 
-<section class="wrap">
+<section class="wrap" id="talk">
+  <div class="talkcol">
   <div class="section-head">
     <h2>דברו איתו איך שנוח לכם</h2>
   </div>
@@ -698,6 +757,7 @@ footer .ver { width: 100%; }
       <h3>מיקרופון</h3>
       <p>אומרים, והוא שומע. בכל שפה, וגם הכתבה ישר לכל שדה.</p>
     </div>
+  </div>
   </div>
 
   <div class="privacy" id="privacy">
@@ -718,6 +778,7 @@ footer .ver { width: 100%; }
   <svg class="big"><use href="#mark"/></svg>
   <h2>מוכנים להכיר?</h2>
   <p>מורידים, פותחים, ו-Claudy מתיישב בשורת התפריטים. ההתקנה לוקחת כמה דקות.</p>
+  <div class="dlrow">
   <div class="platforms">
     <div class="plat main" data-say="זה אני! לחיצה ואני אצלך">
       <h3><svg><use href="#apple"/></svg>Mac</h3>
@@ -749,6 +810,7 @@ footer .ver { width: 100%; }
       </ol>
     </details>
     <p>צריך Mac עם Apple Silicon וחשבון Claude בתשלום (Pro או Max). אם Claude Code עוד לא מותקן אצלכם, Claudy מתקין אותו בלחיצה. <a href="install.sh">מה השורה עושה</a> · ההתקנה כפופה ל<a href="terms.html">תנאי השימוש</a>.</p>
+  </div>
   </div>
 </section>
 </main>
