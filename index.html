@@ -399,7 +399,25 @@ nav .btn { margin-inline-start: 4px; }
 .plat .btn { justify-content: center; margin-top: 6px; }
 .plat .soon { font-size: 12px; padding: 2px 9px; border-radius: 99px; background: rgba(187, 168, 255, .15); color: var(--lilac); font-family: var(--f-body); font-weight: 500; }
 .btn[aria-disabled="true"] { pointer-events: none; opacity: .55; }
-.steps-install { margin-top: 22px; display: grid; gap: 6px; color: var(--mist-3); font-size: 14.5px; max-width: 40em; }
+.install { margin: 34px auto 0; max-width: 40em; text-align: start; background: rgba(255, 255, 255, .03); border: 1px solid var(--line);
+  border-radius: 6px 22px 22px 22px; padding: 22px 26px; }
+.install h3 { margin: 0 0 12px; font: 600 20px/1.2 "Fredoka", "IBM Plex Sans Hebrew", sans-serif; }
+.install ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+.install li { counter-increment: s; position: relative; padding-inline-start: 38px; color: var(--mist-2); line-height: 1.55; }
+.install li b { color: var(--mist); }
+.install li::before { content: counter(s); position: absolute; inset-inline-start: 0; top: 0; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: 13px; background: rgba(255, 122, 43, .16); color: #FFB45C; }
+.install p { margin: 14px 0 0; color: var(--mist-3); font-size: 14px; }
+.install p.lead { margin: 0 0 14px; color: var(--mist-2); font-size: 15px; }
+.install .cmd { display: flex; align-items: center; gap: 8px; margin-top: 8px; background: #0F0B16; border: 1px solid var(--line);
+  border-radius: 10px; padding: 8px 8px 8px 12px; direction: ltr; }
+.install .cmd code { flex: 1; font: 500 13px/1.5 "IBM Plex Mono", ui-monospace, monospace; color: #FFB45C; overflow-x: auto; white-space: nowrap; user-select: all; }
+.install .cmd button { flex: none; font: 600 13px/1 inherit; height: 30px; padding: 0 12px; border-radius: 8px; border: 0; cursor: pointer;
+  background: rgba(255, 122, 43, .18); color: #FFB45C; }
+.install .cmd button:hover { background: rgba(255, 122, 43, .28); }
+.install details { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.install summary { cursor: pointer; color: var(--mist-2); font-weight: 600; margin-bottom: 10px; }
+.install details ol { margin-top: 10px; }
 footer { padding-block: 30px 50px; color: var(--mist-3); font-size: 14px; border-top: 1px solid var(--line); }
 footer .wrap { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 footer .logo svg { width: 22px; height: 22px; } footer .logo b { font-size: 18px; }
@@ -699,11 +717,11 @@ footer .ver { width: 100%; }
 <section class="dl" id="download">
   <svg class="big"><use href="#mark"/></svg>
   <h2>מוכנים להכיר?</h2>
-  <p>מורידים, פותחים, ו-Claudy מתיישב בשורת התפריטים. ההתקנה לוקחת דקה.</p>
+  <p>מורידים, פותחים, ו-Claudy מתיישב בשורת התפריטים. ההתקנה לוקחת כמה דקות.</p>
   <div class="platforms">
     <div class="plat main" data-say="זה אני! לחיצה ואני אצלך">
       <h3><svg><use href="#apple"/></svg>Mac</h3>
-      <div class="meta">גרסה <span data-version>1.2.0</span> · macOS 14 ומעלה · Apple Silicon</div>
+      <div class="meta">גרסה <span data-version>1.2.1</span> · macOS 14 ומעלה · Apple Silicon</div>
       <a class="btn" id="dlMac" href="downloads/Claudy-mac.zip" download>הורדה ל-Mac</a>
     </div>
     <div class="plat" data-say="עובדים על זה">
@@ -712,9 +730,25 @@ footer .ver { width: 100%; }
       <span class="btn ghost" id="dlWin" aria-disabled="true">עוד לא זמין</span>
     </div>
   </div>
-  <div class="steps-install">
-    <span>צריך חשבון Claude ואת אפליקציית Claude מותקנת על המחשב. ההורדה וההתקנה כפופות ל<a href="terms.html">תנאי השימוש</a>.</span>
-    <span>אחרי ההורדה: פותחים את הקובץ ולוחצים פעמיים על "התקנה". בפעם הראשונה macOS יבקש הרשאה להקלטת מסך ולנגישות.</span>
+  <div class="install">
+    <h3>איך מתקינים</h3>
+    <p class="lead">הכי פשוט: שורה אחת בטרמינל. היא מורידה את Claudy מהאתר הזה, שמה אותו ב-Applications ופותחת אותו, בלי אזהרות של macOS.</p>
+    <ol>
+      <li><b>פותחים את הטרמינל.</b> ⌘ ורווח, כותבים Terminal ו-Enter.</li>
+      <li><b>מדביקים את השורה הזו ולוחצים Enter:</b>
+        <div class="cmd"><code dir="ltr" id="installCmd">curl -fsSL https://daelamir2002-rgb.github.io/claudy-site/install.sh | bash</code><button type="button" id="copyCmd">העתקה</button></div>
+      </li>
+      <li><b>Claudy נפתח עם חלון הגדרה קצר:</b> חיבור לחשבון Claude, שלוש הרשאות, ואיך מדברים איתו.</li>
+    </ol>
+    <details>
+      <summary>מעדיפים להוריד קובץ?</summary>
+      <ol>
+        <li><b>לוחצים "הורדה ל-Mac" ופותחים את הקובץ.</b> Claudy מופיע בתיקיית ההורדות.</li>
+        <li><b>לחיצה כפולה על Claudy.</b> macOS עוצר אותו בפעם הראשונה, כי Apple עוד לא בדקה את האפליקציה. פותחים את הגדרות המערכת ← פרטיות ואבטחה, גוללים למטה ולוחצים "לפתוח בכל זאת".</li>
+        <li><b>Claudy מעביר את עצמו ל-Applications</b> ופותח את חלון ההגדרה.</li>
+      </ol>
+    </details>
+    <p>צריך Mac עם Apple Silicon וחשבון Claude בתשלום (Pro או Max). אם Claude Code עוד לא מותקן אצלכם, Claudy מתקין אותו בלחיצה. <a href="install.sh">מה השורה עושה</a> · ההתקנה כפופה ל<a href="terms.html">תנאי השימוש</a>.</p>
   </div>
 </section>
 </main>
@@ -724,7 +758,7 @@ footer .ver { width: 100%; }
     <a class="logo" href="#top"><svg><use href="#mark"/></svg><b>claudy</b></a>
     <span>עוזר מסך אישי שעובד עם Claude. לא מוצר של Anthropic.</span>
     <nav class="legal" aria-label="מידע משפטי"><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="accessibility.html">הצהרת נגישות</a></nav>
-    <span class="ver">© 2026 · גרסה <span data-version>1.2.0</span></span>
+    <span class="ver">© 2026 · גרסה <span data-version>1.2.1</span></span>
   </div>
 </footer>
 
@@ -750,6 +784,11 @@ footer .ver { width: 100%; }
 </div>
 
 <script>
+document.getElementById("copyCmd")?.addEventListener("click", e => {
+  navigator.clipboard?.writeText(document.getElementById("installCmd").textContent).then(() => {
+    e.target.textContent = "הועתק ✓"; setTimeout(() => e.target.textContent = "העתקה", 1800);
+  });
+});
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
